@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff1f5" />
+  <title>Một món quà nhỏ dành cho bạn ♡</title>
+  <style>
+    :root{
+      --pink:#f7b8cc; --pink-dark:#d96f98; --cream:#fffaf4;
+      --lavender:#e9ddff; --mint:#d9f2e7; --ink:#655568;
+      --shadow:0 18px 55px rgba(173,119,151,.17);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; min-height:100vh; color:var(--ink);
+      font-family:"Trebuchet MS",system-ui,-apple-system,sans-serif;
+      background:
+        radial-gradient(circle at 8% 12%,#ffe0eb 0,transparent 25%),
+        radial-gradient(circle at 90% 8%,#e9ddff 0,transparent 27%),
+        linear-gradient(145deg,#fffaf4,#fff0f5 55%,#f5efff);
+      overflow-x:hidden;
+    }
+    button{font:inherit;cursor:pointer}
+    .music-btn{
+      position:fixed;right:18px;top:18px;z-index:20;border:1px solid #fff;
+      background:#ffffffd9;color:var(--pink-dark);border-radius:999px;
+      padding:11px 15px;box-shadow:var(--shadow);backdrop-filter:blur(8px)
+    }
+    .music-btn:hover,.primary-btn:hover{transform:translateY(-2px)}
+    .page{width:min(100% - 32px,900px);margin:auto}
+    .hero{min-height:100svh;display:grid;place-items:center;padding:75px 0 50px;text-align:center}
+    .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;color:#bd829b;font-weight:700}
+    h1{font-family:Georgia,serif;font-weight:500;line-height:1.12;color:#bd718f}
+    .hero h1{font-size:clamp(2.2rem,7vw,4.6rem);margin:12px 0}
+    .subtitle{max-width:540px;margin:0 auto 30px;line-height:1.8;color:#89788d}
+    .envelope-wrap{width:min(330px,82vw);height:230px;margin:30px auto 22px;position:relative;perspective:1000px}
+    .envelope{
+      position:absolute;inset:40px 0 0;height:175px;background:#f5aeca;border-radius:10px;
+      box-shadow:0 20px 35px #d88eaa55;cursor:pointer;transition:transform .8s ease;
+    }
+    .envelope:before{
+      content:"";position:absolute;inset:0;background:linear-gradient(140deg,#f9c8d9,#ef9fbd);
+      clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);border-radius:10px;z-index:3
+    }
+    .flap{
+      position:absolute;left:0;top:0;width:100%;height:115px;background:#f8c7d9;
+      clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease;z-index:4;
+      filter:drop-shadow(0 5px 3px #c77f9a33)
+    }
+    .letter{
+      position:absolute;left:8%;top:10px;width:84%;height:150px;background:#fffdfb;border-radius:8px;
+      display:grid;place-items:center;padding:15px;color:#ce7d9d;font-family:Georgia,serif;
+      transition:transform .8s ease;z-index:2;box-shadow:0 5px 15px #9e6d8522
+    }
+    .seal{position:absolute;z-index:5;left:50%;top:80px;transform:translateX(-50%);font-size:2rem;transition:opacity .3s}
+    .envelope.open .flap{transform:rotateX(180deg);z-index:1}
+    .envelope.open .letter{transform:translateY(-95px);z-index:5}
+    .envelope.open .seal{opacity:0}
+    .open-hint{font-size:.9rem;color:#a58ba4}
+    .primary-btn{
+      border:0;border-radius:999px;padding:14px 25px;color:white;font-weight:700;
+      background:linear-gradient(110deg,#e88eae,#b89be9);box-shadow:0 10px 22px #d18baa44;
+      transition:transform .2s,opacity .2s
+    }
+    .primary-btn:disabled{opacity:.45;cursor:not-allowed}
+    .content{display:none;padding:45px 0 90px;animation:fadeUp .9s ease both}
+    .content.visible{display:block}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+    .card{
+      background:#ffffffc9;border:1px solid #fff;border-radius:28px;padding:clamp(22px,5vw,45px);
+      box-shadow:var(--shadow);backdrop-filter:blur(10px);margin:24px 0
+    }
+    .section-title{text-align:center;font-family:Georgia,serif;font-size:clamp(1.8rem,5vw,2.6rem);font-weight:500;color:#bd718f;margin:0 0 12px}
+    .intro{text-align:center;line-height:1.8;color:#907d91;max-width:600px;margin:0 auto 25px}
+    .wish-lines{max-width:650px;margin:25px auto 0;font-family:Georgia,serif;font-size:clamp(1.05rem,2.8vw,1.25rem);line-height:2;text-align:center}
+    .wish-lines p{opacity:0;transform:translateY(12px);margin:8px 0}
+    .wish-lines p.show{animation:lineIn .75s ease forwards}
+    @keyframes lineIn{to{opacity:1;transform:none}}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}
+    .photo{
+      min-height:180px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;position:relative;
+      background:linear-gradient(145deg,#ffe0eb,#e8ddff 55%,#d9f2e7);display:grid;place-items:center;
+      color:#ad7f9b;text-align:center;padding:15px;border:2px solid white
+    }
+    .photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+    .photo span{font-size:2rem;display:block;margin-bottom:8px}
+    .photo small{position:relative;z-index:1;background:#ffffffb8;border-radius:12px;padding:5px 9px}
+    .upload-row{text-align:center;margin-top:20px}
+    input[type=file]{display:none}
+    .upload-label{display:inline-block;border:1px dashed #d99ab4;border-radius:999px;padding:10px 17px;color:#b66f91;cursor:pointer}
+    .footer{text-align:center;padding:35px 0 10px;color:#aa91a6;font-size:.9rem}
+    .heart{color:#e58bab}
+    .sparkle{position:fixed;pointer-events:none;z-index:0;opacity:.45;font-size:20px;animation:float 8s ease-in-out infinite}
+    @keyframes float{50%{transform:translateY(-22px) rotate(12deg)}}
+    #fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+    @media(max-width:620px){
+      .gallery{grid-template-columns:repeat(2,1fr);gap:10px}
+      .photo{min-height:145px}
+      .card{border-radius:22px}
+      .music-btn{right:10px;top:10px;padding:9px 12px;font-size:.85rem}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+  <button class="music-btn" id="musicBtn" type="button" aria-pressed="false">♫ Bật nhạc</button>
+  <span class="sparkle" style="left:8%;top:24%">✦</span>
+  <span class="sparkle" style="right:12%;top:34%;animation-delay:2s">♡</span>
+  <span class="sparkle" style="left:17%;bottom:13%;animation-delay:4s">✧</span>
+
+  <main>
+    <section class="hero page" id="home">
+      <div>
+        <div class="eyebrow">a little something for you</div>
+        <h1>Gửi đến<br>Minh Nghi ♡</h1>
+        <p class="subtitle">Có một món quà nhỏ đang chờ được mở.<br>Chạm vào chiếc phong bì nhé!</p>
+        <div class="envelope-wrap">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Mở phong bì">
+            <div class="letter">Một lời chúc<br>được gửi riêng cho bạn ♡</div>
+            <div class="flap"></div><div class="seal">💌</div>
+          </div>
+        </div>
+        <p class="open-hint" id="hint">Chạm vào phong bì để mở</p>
+        <button class="primary-btn" id="openBtn" type="button">Mở món quà ✨</button>
+      </div>
+    </section>
+
+    <section class="content page" id="content">
+      <div class="card">
+        <div class="eyebrow" style="text-align:center">today is all about you</div>
+        <h2 class="section-title">Happy Birthday! 🎂</h2>
+        <p class="intro">Chúc mừng sinh Nghi. Mong hôm nay sẽ có thật nhiều điều dịu dàng tìm đến.</p>
+        <div class="wish-lines" id="wishLines">
+          <p>Chúc Nghi luôn vui vẻ, bình an và khỏe mạnh.</p>
+          <p>Mong những điều em âm thầm cố gắng sẽ dần đơm hoa kết trái.</p>
+          <p>Hsy vọng mỗi ngày đều có một lý do nhỏ để mỉm cười.</p>
+          <p>Và dù hành trình phía trước thế nào, hãy luôn thương yêu chính mình nhé.</p>
+          <p>Cảm ơn vì đã xuất hiện và làm thế giới này trở nên đáng yêu hơn một chút. ♡</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Những khoảnh khắc ♡</h2>
+        <p class="intro">Một góc nhỏ để lưu giữ những bức ảnh đáng nhớ của bạn.</p>
+        <div class="gallery" id="gallery">
+          <div class="photo"><div><span>🌷</span><small>Khoảnh khắc 01</small></div></div>
+          <div class="photo"><div><span>🧸</span><small>Khoảnh khắc 02</small></div></div>
+          <div class="photo"><div><span>🌸</span><small>Khoảnh khắc 03</small></div></div>
+        </div>
+        <div class="upload-row">
+          <label class="upload-label" for="photoUpload">＋ Thêm ảnh của bạn</label>
+          <input id="photoUpload" type="file" accept="image/*" multiple />
+          <p style="font-size:.8rem;color:#a58ba4">Ảnh bạn chọn sẽ hiển thị trên thiết bị đang mở trang.</p>
+        </div>
+      </div>
+
+      <div class="card" style="text-align:center">
+        <div style="font-size:2.5rem">🎈 🌼 🎁</div>
+        <h2 class="section-title">Một tuổi mới thật rực rỡ nhé!</h2>
+        <p class="intro">Chúc bạn có một ngày sinh nhật thật ấm áp, nhận được nhiều yêu thương và luôn gặp những điều tốt lành.</p>
+        <p style="font-family:Georgia,serif;color:#c17d9c;font-size:1.2rem">With lots of love <span class="heart">♥</span></p>
+      </div>
+      <div class="footer">Made with <span class="heart">♥</span> just for you</div>
+    </section>
+  </main>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const openBtn = document.getElementById('openBtn');
+    const content = document.getElementById('content');
+    const hint = document.getElementById('hint');
+    let opened = false;
+
+    function openCard(){
+      if(opened) return;
+      opened = true;
+      envelope.classList.add('open');
+      hint.textContent = 'Một điều dễ thương đang chờ bạn…';
+      openBtn.disabled = true;
+      setTimeout(() => {
+        content.classList.add('visible');
+        content.scrollIntoView({behavior:'smooth', block:'start'});
+        revealLines();
+        launchFireworks();
+        openBtn.textContent = 'Đã mở món quà ♡';
+      }, 950);
+    }
+    envelope.addEventListener('click', openCard);
+    envelope.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){e.preventDefault();openCard();} });
+    openBtn.addEventListener('click', openCard);
+
+    function revealLines(){
+      document.querySelectorAll('#wishLines p').forEach((line,i) => {
+        setTimeout(() => line.classList.add('show'), 450 + i * 1050);
+      });
+    }
+
+    // Nhạc nền giai điệu vui nhẹ tự tạo bằng Web Audio; trình duyệt cần thao tác của người dùng.
+    let audioCtx = null, musicTimer = null, noteIndex = 0, playing = false;
+    const notes = [523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46,523.25,587.33,659.25,523.25];
+    const musicBtn = document.getElementById('musicBtn');
+    function playNote(freq, start){
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001,start);
+      gain.gain.exponentialRampToValueAtTime(0.075,start+0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001,start+0.42);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(start); osc.stop(start+0.45);
+    }
+    async function toggleMusic(){
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === 'suspended') await audioCtx.resume();
+      playing = !playing;
+      if(playing){
+        musicBtn.textContent = '♫ Tắt nhạc'; musicBtn.setAttribute('aria-pressed','true');
+        const tick = () => { if(!playing) return; playNote(notes[noteIndex++ % notes.length], audioCtx.currentTime); };
+        tick(); musicTimer = setInterval(tick, 480);
+      } else {
+        clearInterval(musicTimer); musicBtn.textContent = '♫ Bật nhạc'; musicBtn.setAttribute('aria-pressed','false');
+      }
+    }
+    musicBtn.addEventListener('click', toggleMusic);
+
+    // Album ảnh: chọn ảnh từ thiết bị để xem trực tiếp trong trang.
+    document.getElementById('photoUpload').addEventListener('change', e => {
+      const gallery = document.getElementById('gallery');
+      [...e.target.files].forEach(file => {
+        if(!file.type.startsWith('image/')) return;
+        const url = URL.createObjectURL(file);
+        const tile = document.createElement('div'); tile.className = 'photo';
+        const img = document.createElement('img'); img.src = url; img.alt = file.name;
+        tile.appendChild(img); gallery.appendChild(tile);
+      });
+      e.target.value = '';
+    });
+
+    // Pháo hoa canvas
+    const canvas = document.getElementById('fireworks'), ctx = canvas.getContext('2d');
+    let particles = [], fireworksActive = false, animationId;
+    function resizeCanvas(){ canvas.width = innerWidth * devicePixelRatio; canvas.height = innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+    addEventListener('resize', resizeCanvas); resizeCanvas();
+    function burst(x,y){
+      const colors = ['#ff9fbd','#c7a8f5','#ffd98e','#9edfc8','#f6a6a6'];
+      for(let i=0;i<65;i++){
+        const a = Math.random()*Math.PI*2, speed = Math.random()*4+1;
+        particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:1,color:colors[Math.floor(Math.random()*colors.length)],size:Math.random()*3+1});
+      }
+    }
+    function animate(){
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+      particles = particles.filter(p=>p.life>0);
+      particles.forEach(p=>{
+        p.x+=p.vx; p.y+=p.vy; p.vy+=.035; p.vx*=.99; p.life-=.012;
+        ctx.globalAlpha=Math.max(0,p.life); ctx.fillStyle=p.color;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill();
+      });
+      ctx.globalAlpha=1;
+      if(particles.length || fireworksActive) animationId=requestAnimationFrame(animate);
+      else cancelAnimationFrame(animationId);
+    }
+    function launchFireworks(){
+      fireworksActive = true;
+      let count=0;
+      const interval=setInterval(()=>{
+        burst(innerWidth*(.18+Math.random()*.64), innerHeight*(.16+Math.random()*.38));
+        if(!animationId) animate();
+        if(++count>=7){clearInterval(interval);fireworksActive=false;}
+      },420);
+    }
+  </script>
+</body>
+</html>
