@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fff1f5" />
-  <title>Một món quà nhỏ dành cho bạn ♡</title>
+  <title>Một món quà nhỏ dành cho Nghi ♡</title>
   <style>
     :root{
       --pink:#f7b8cc; --pink-dark:#d96f98; --cream:#fffaf4;
@@ -79,17 +79,14 @@
     .wish-lines p.show{animation:lineIn .75s ease forwards}
     @keyframes lineIn{to{opacity:1;transform:none}}
     .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}
+    .gallery-center{display:flex;justify-content:center}
+    .gallery-center .photo{width:min(320px,100%)}
     .photo{
       min-height:180px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;position:relative;
       background:linear-gradient(145deg,#ffe0eb,#e8ddff 55%,#d9f2e7);display:grid;place-items:center;
       color:#ad7f9b;text-align:center;padding:15px;border:2px solid white
     }
     .photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-    .photo span{font-size:2rem;display:block;margin-bottom:8px}
-    .photo small{position:relative;z-index:1;background:#ffffffb8;border-radius:12px;padding:5px 9px}
-    .upload-row{text-align:center;margin-top:20px}
-    input[type=file]{display:none}
-    .upload-label{display:inline-block;border:1px dashed #d99ab4;border-radius:999px;padding:10px 17px;color:#b66f91;cursor:pointer}
     .footer{text-align:center;padding:35px 0 10px;color:#aa91a6;font-size:.9rem}
     .heart{color:#e58bab}
     .sparkle{position:fixed;pointer-events:none;z-index:0;opacity:.45;font-size:20px;animation:float 8s ease-in-out infinite}
@@ -116,10 +113,10 @@
       <div>
         <div class="eyebrow">a little something for you</div>
         <h1>Gửi đến<br>Minh Nghi ♡</h1>
-        <p class="subtitle">Có một món quà nhỏ đang chờ được mở.<br>Chạm vào chiếc phong bì nhé!</p>
+        <p class="subtitle">Có một món quà nhỏ đang chờ được mở.<br>Chạm vào chiếc phong bì nha!</p>
         <div class="envelope-wrap">
           <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Mở phong bì">
-            <div class="letter">Một lời chúc<br>được gửi riêng cho Minh Nghi ♡</div>
+            <div class="letter">Một lời chúc<br>được gửi riêng cho Nghi ♡</div>
             <div class="flap"></div><div class="seal">💌</div>
           </div>
         </div>
@@ -144,24 +141,26 @@
 
       <div class="card">
         <h2 class="section-title">Những khoảnh khắc ♡</h2>
-          <p class="intro">Một góc nhỏ để lưu giữ những bức ảnh đáng nhớ của bạn.</p>
-            <div class="gallery gallery-center" id="gallery">
-              <div class="photo">
-                <img src="screenshot_1796220345.png" alt="Khoảnh khắc đáng nhớ" />
-                
-              </div>
-            </div>
+        <p class="intro">Một góc nhỏ để lưu giữ những bức ảnh đáng nhớ của bạn.</p>
+        <div class="gallery gallery-center" id="gallery">
+          <div class="photo">
+            <img src="screenshot_1796220345.png" alt="Khoảnh khắc đáng nhớ" />
+          </div>
+        </div>
       </div>
 
       <div class="card" style="text-align:center">
         <div style="font-size:2.5rem">🎈 🌼 🎁</div>
         <h2 class="section-title">Một tuổi mới thật rực rỡ nha!</h2>
-        <p class="intro">Chúc em có một ngày sinh nhật thật ấm áp, nhận được nhiều yêu thương và luôn gặp những điều tốt lành.</p>
+        <p class="intro">Chúc Nghi có một ngày sinh nhật thật ấm áp, nhận được nhiều yêu thương và luôn gặp những điều tốt lành.</p>
         <p style="font-family:Georgia,serif;color:#c17d9c;font-size:1.2rem">With lots of love <span class="heart">♥</span></p>
       </div>
       <div class="footer">Made with <span class="heart">♥</span> just for you</div>
     </section>
   </main>
+
+  <!-- Đặt file nhac.mp3 chung thư mục với index.html -->
+  <audio id="bgMusic" src="Happy-Birthday-MIDI.mp3" autoplay loop preload="auto"></audio>
 
   <script>
     const envelope = document.getElementById('envelope');
@@ -170,11 +169,59 @@
     const hint = document.getElementById('hint');
     let opened = false;
 
+    // Nhạc nền từ file MP3 chung thư mục với index.html
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let playing = false;
+    bgMusic.volume = 0.65;
+
+    function updateMusicUI(isPlaying) {
+      playing = isPlaying;
+      musicBtn.textContent = playing ? '♫ Tắt nhạc' : '♫ Bật nhạc';
+      musicBtn.setAttribute('aria-pressed', String(playing));
+    }
+
+    async function startMusic() {
+      if (playing) return;
+      try {
+        await bgMusic.play();
+        updateMusicUI(true);
+      } catch (err) {
+        // Nếu trình duyệt chặn tự phát khi mới vào link, nhạc sẽ phát ngay khi chạm mở phong bì.
+      }
+    }
+
+    async function toggleMusic() {
+      if (!playing) {
+        try {
+          await bgMusic.play();
+          updateMusicUI(true);
+        } catch (err) {
+          console.warn('Không thể phát nhạc:', err);
+        }
+      } else {
+        bgMusic.pause();
+        updateMusicUI(false);
+      }
+    }
+
+    musicBtn.addEventListener('click', toggleMusic);
+
+    // 1. Thử tự chạy ngay khi vừa vào link
+    startMusic();
+    window.addEventListener('DOMContentLoaded', startMusic);
+    window.addEventListener('load', startMusic);
+
+    // 2. Nếu trình duyệt chặn, tự chạy ngay khi chạm bất kỳ đâu (phong bì, nút mở quà, màn hình...)
+    function unlockAudio(e) {
+      if (e.target === musicBtn) return;
+      startMusic();
+    }
+    document.addEventListener('click', unlockAudio, { once: true });
+    document.addEventListener('keydown', unlockAudio, { once: true });
+
     function openCard(){
       startMusic();
-      if(opened) return;
-      opened = true;
-      envelope.classList.add('open');
       if(opened) return;
       opened = true;
       envelope.classList.add('open');
@@ -198,70 +245,16 @@
       });
     }
 
-    // Nhạc nền giai điệu vui nhẹ tự tạo bằng Web Audio; trình duyệt cần thao tác của người dùng.
-// Nhạc nền từ file MP3 chung thư mục với index.html
-    const bgMusic = new Audio('Happy-Birthday-MIDI.mp3');
-    bgMusic.loop = true;
-    bgMusic.volume = 0.65;
-    bgMusic.preload = 'auto';
-
-    const musicBtn = document.getElementById('musicBtn');
-    let playing = false;
-
-    function updateMusicUI(isPlaying) {
-      playing = isPlaying;
-      musicBtn.textContent = playing ? '♫ Tắt nhạc' : '♫ Bật nhạc';
-      musicBtn.setAttribute('aria-pressed', String(playing));
-    }
-
-    async function startMusic() {
-      if (playing) return;
-      try {
-        await bgMusic.play();
-        updateMusicUI(true);
-      } catch (err) {
-        // Trình duyệt chặn tự phát trước khi có thao tác chạm
-      }
-    }
-
-    async function toggleMusic() {
-      if (!playing) {
-        try {
-          await bgMusic.play();
-          updateMusicUI(true);
-        } catch (err) {
-          console.warn('Không thể phát nhạc:', err);
-        }
-      } else {
-        bgMusic.pause();
-        updateMusicUI(false);
-      }
-    }
-
-    musicBtn.addEventListener('click', toggleMusic);
-    window.addEventListener('load', startMusic);
-    document.addEventListener('click', (e) => {
-      if (e.target !== musicBtn) startMusic();
-    }, { once: true });
-
-    // Album ảnh: chọn ảnh từ thiết bị để xem trực tiếp trong trang.
-    document.getElementById('photoUpload').addEventListener('change', e => {
-      const gallery = document.getElementById('gallery');
-      [...e.target.files].forEach(file => {
-        if(!file.type.startsWith('image/')) return;
-        const url = URL.createObjectURL(file);
-        const tile = document.createElement('div'); tile.className = 'photo';
-        const img = document.createElement('img'); img.src = url; img.alt = file.name;
-        tile.appendChild(img); gallery.appendChild(tile);
-      });
-      e.target.value = '';
-    });
-
     // Pháo hoa canvas
     const canvas = document.getElementById('fireworks'), ctx = canvas.getContext('2d');
-    let particles = [], fireworksActive = false, animationId;
-    function resizeCanvas(){ canvas.width = innerWidth * devicePixelRatio; canvas.height = innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+    let particles = [], fireworksActive = false, animationId = null;
+    function resizeCanvas(){
+      canvas.width = innerWidth * devicePixelRatio;
+      canvas.height = innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    }
     addEventListener('resize', resizeCanvas); resizeCanvas();
+
     function burst(x,y){
       const colors = ['#ff9fbd','#c7a8f5','#ffd98e','#9edfc8','#f6a6a6'];
       for(let i=0;i<65;i++){
@@ -269,6 +262,7 @@
         particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:1,color:colors[Math.floor(Math.random()*colors.length)],size:Math.random()*3+1});
       }
     }
+
     function animate(){
       ctx.clearRect(0,0,innerWidth,innerHeight);
       particles = particles.filter(p=>p.life>0);
@@ -279,8 +273,9 @@
       });
       ctx.globalAlpha=1;
       if(particles.length || fireworksActive) animationId=requestAnimationFrame(animate);
-      else cancelAnimationFrame(animationId);
+      else { cancelAnimationFrame(animationId); animationId = null; }
     }
+
     function launchFireworks(){
       fireworksActive = true;
       let count=0;
