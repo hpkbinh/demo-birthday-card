@@ -195,31 +195,50 @@
     }
 
     // Nhạc nền giai điệu vui nhẹ tự tạo bằng Web Audio; trình duyệt cần thao tác của người dùng.
-    let audioCtx = null, musicTimer = null, noteIndex = 0, playing = false;
-    const notes = [523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46,523.25,587.33,659.25,523.25];
+// Nhạc nền từ file MP3 chung thư mục với index.html
+    const bgMusic = new Audio('Happy-Birthday-MIDI.mp3');
+    bgMusic.loop = true;
+    bgMusic.volume = 0.65;
+    bgMusic.preload = 'auto';
+
     const musicBtn = document.getElementById('musicBtn');
-    function playNote(freq, start){
-      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-      osc.type = 'sine'; osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.0001,start);
-      gain.gain.exponentialRampToValueAtTime(0.075,start+0.025);
-      gain.gain.exponentialRampToValueAtTime(0.0001,start+0.42);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(start); osc.stop(start+0.45);
+    let playing = false;
+
+    function updateMusicUI(isPlaying) {
+      playing = isPlaying;
+      musicBtn.textContent = playing ? '♫ Tắt nhạc' : '♫ Bật nhạc';
+      musicBtn.setAttribute('aria-pressed', String(playing));
     }
-    async function toggleMusic(){
-      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if(audioCtx.state === 'suspended') await audioCtx.resume();
-      playing = !playing;
-      if(playing){
-        musicBtn.textContent = '♫ Tắt nhạc'; musicBtn.setAttribute('aria-pressed','true');
-        const tick = () => { if(!playing) return; playNote(notes[noteIndex++ % notes.length], audioCtx.currentTime); };
-        tick(); musicTimer = setInterval(tick, 480);
-      } else {
-        clearInterval(musicTimer); musicBtn.textContent = '♫ Bật nhạc'; musicBtn.setAttribute('aria-pressed','false');
+
+    async function startMusic() {
+      if (playing) return;
+      try {
+        await bgMusic.play();
+        updateMusicUI(true);
+      } catch (err) {
+        // Trình duyệt chặn tự phát trước khi có thao tác chạm
       }
     }
+
+    async function toggleMusic() {
+      if (!playing) {
+        try {
+          await bgMusic.play();
+          updateMusicUI(true);
+        } catch (err) {
+          console.warn('Không thể phát nhạc:', err);
+        }
+      } else {
+        bgMusic.pause();
+        updateMusicUI(false);
+      }
+    }
+
     musicBtn.addEventListener('click', toggleMusic);
+    window.addEventListener('load', startMusic);
+    document.addEventListener('click', (e) => {
+      if (e.target !== musicBtn) startMusic();
+    }, { once: true });
 
     // Album ảnh: chọn ảnh từ thiết bị để xem trực tiếp trong trang.
     document.getElementById('photoUpload').addEventListener('change', e => {
