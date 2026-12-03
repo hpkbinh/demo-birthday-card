@@ -171,6 +171,10 @@
     let opened = false;
 
     function openCard(){
+      startMusic();
+      if(opened) return;
+      opened = true;
+      envelope.classList.add('open');
       if(opened) return;
       opened = true;
       envelope.classList.add('open');
